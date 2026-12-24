@@ -57,6 +57,7 @@ import { distractionFree } from './plugins/distraction-free'
 import { languageTool } from './linters/language-tool'
 import { statusbar } from './statusbar'
 import { renderers } from './renderers'
+import { readingView } from './reading-view'
 import { mdPasteDropHandlers } from './plugins/md-paste-drop-handlers'
 import { footnoteGutter } from './plugins/footnote-gutter'
 import { yamlFrontmatterLint } from './linters/yaml-frontmatter-lint'
@@ -252,6 +253,7 @@ function getGenericCodeExtensions (options: CoreExtensionOptions): Extension[] {
  * - A few extra keys (e.g. for copying as HTML)
  * - The Markdown parser and syntax highlighter
  * - Renderers for the partial WYSIWYG-highlights
+ * - A reading view for bilingual dialogue
  * - A set of extensions to the default syntax of the Codemirror plugin
  * - Document statistics that can be queried
  * - A typewriter mode
@@ -315,6 +317,7 @@ export function getMarkdownExtensions (options: CoreExtensionOptions): Extension
     // ... which can then be styled with a highlighter
     markdownSyntaxHighlighter(),
     renderers(options.initialConfig),
+    readingView(options.initialConfig),
     showLineNumbers(options.initialConfig.showMarkdownLineNumbers),
     mdLinterExtensions,
     headingGutter,

@@ -74,6 +74,7 @@ export interface EditorConfiguration {
   muteLines: boolean
   readabilityAlgorithm: 'dale-chall'|'gunning-fog'|'coleman-liau'|'automated-readability'
   readabilityMode: boolean
+  readingView: boolean
   typewriterMode: boolean
   distractionFree: boolean
   lintMarkdown: boolean
@@ -144,6 +145,7 @@ export function getDefaultConfig (): EditorConfiguration {
     readabilityAlgorithm: 'dale-chall',
     inputMode: 'default',
     readabilityMode: false,
+    readingView: false,
     typewriterMode: false,
     distractionFree: false,
     lintMarkdown: false,

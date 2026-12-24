@@ -267,6 +267,7 @@ const editorConfiguration = computed<EditorConfigOptions>(() => {
     previewModeShowSyntaxWhenCursorIsAdjacent: display.previewModeShowSyntaxWhenCursorIsAdjacent,
     renderCitations: display.renderCitations,
     renderingMode: display.renderingMode,
+    readingView: display.readingView,
     renderIframes: display.renderIframes,
     renderImages: display.renderImages,
     renderLinks: display.renderLinks,

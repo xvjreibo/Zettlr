@@ -212,6 +212,7 @@ export interface ConfigOptions {
     imageWidth: number
     imageHeight: number
     renderingMode: 'preview'|'raw'
+    readingView: boolean
     renderCitations: boolean
     renderIframes: boolean
     renderImages: boolean
@@ -501,6 +502,7 @@ export function getConfigTemplate (): ConfigOptions {
       imageWidth: 100, // Maximum preview image width
       imageHeight: 50, // Maximum preview image height
       renderingMode: 'preview',
+      readingView: false, // Hide the originals of translated dialogue
       renderCitations: true,
       renderIframes: true,
       renderImages: true,

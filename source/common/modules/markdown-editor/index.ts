@@ -553,12 +553,20 @@ export default class MarkdownEditor extends EventEmitter {
     // still need to cache the config here, as the updateListener won't be
     // firing yet.
 
+    const effects: Array<StateEffect<unknown>> = []
+    if (newOptions.readingView !== undefined && newOptions.readingView !== this.config.readingView) {
+      // Toggling the reading view hides or shows lines throughout the document,
+      // so make sure that the user will still look at the same spot afterwards.
+      effects.push(this._instance.scrollSnapshot())
+    }
+
     // Cache the current config first, and then apply it
     this.onConfigUpdate(newOptions)
 
     this.config = safeAssign(newOptions, this.config)
+    effects.push(configUpdateEffect.of(this.config))
 
-    this._instance.dispatch({ effects: configUpdateEffect.of(this.config) })
+    this._instance.dispatch({ effects })
   }
 
   /**

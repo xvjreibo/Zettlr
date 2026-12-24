@@ -570,6 +570,13 @@ const toolbarControls = computed<ToolbarControl[]>(() => {
       icon: ''
     })),
     {
+      type: 'toggle',
+      id: 'toggle-reading-view',
+      title: trans('Reading view: Only show the translation of dialogue'),
+      icon: 'book',
+      initialState: configStore.config.display.readingView
+    },
+    {
       type: 'spacer',
       size: '3x'
     },
@@ -987,6 +994,8 @@ function handleToggle (controlState: { id?: string, state?: string | boolean }):
   const { id, state } = controlState
   if (id === 'toggle-sidebar') {
     configStore.setConfigValue('window.sidebarVisible', state)
+  } else if (id === 'toggle-reading-view') {
+    configStore.setConfigValue('display.readingView', state)
   } else if (id === 'toggle-file-manager') {
     // Since this is a three-way-toggle, we have to inspect the state.
     configStore.setConfigValue('window.fileManagerVisible', state !== undefined)
