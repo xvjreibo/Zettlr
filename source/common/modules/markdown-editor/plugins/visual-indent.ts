@@ -133,7 +133,14 @@ export const softwrapVisualIndent = ViewPlugin.define(view => ({
 
   update (u: ViewUpdate) {
     this.decorations = render(u.view, this.measurements)
-    this.tabDecorations = tabReplaceDeco.updateDeco(u, this.tabDecorations)
+
+    const tabDecorations = tabReplaceDeco.updateDeco(u, this.tabDecorations)
+    // NOTE: If a document only changes outside the viewport, updateDeco returns
+    // the same decorations again without moving them along with the text, and
+    // they would then replace other characters than the tabs.
+    this.tabDecorations = tabDecorations === this.tabDecorations
+      ? tabDecorations.map(u.changes)
+      : tabDecorations
   }
 }), {
   decorations (value) {
